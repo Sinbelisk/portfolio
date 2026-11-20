@@ -1,4 +1,4 @@
-.section {
+.introduction {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -6,21 +6,21 @@
   padding-block: clamp(2rem, 6vw, 4rem);
 }
 
-.eyebrow {
+.introduction__eyebrow {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--accent-intro);
 }
 
-.roleRow {
+.introduction__role-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
 }
 
-.location {
+.introduction__location {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -29,28 +29,28 @@
   color: var(--text-muted);
 }
 
-.locationIcon {
+.introduction__location-icon {
   flex-shrink: 0;
   width: 0.95rem;
   height: 0.95rem;
   color: var(--accent-intro);
 }
 
-.name {
+.introduction__name {
   margin: 0;
   font-size: clamp(2.5rem, 8vw, 4.5rem);
   letter-spacing: -0.03em;
   color: var(--accent-intro);
 }
 
-.tagline {
+.introduction__tagline {
   max-width: 56ch;
   margin: 0;
   font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--text-muted);
 }
 
-.actions {
+.introduction__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -58,8 +58,8 @@
   margin-top: 0.75rem;
 }
 
-.primary,
-.secondary {
+.introduction__primary,
+.introduction__secondary {
   display: inline-block;
   padding: 0.7rem 1.4rem;
   border-radius: var(--radius-pill);
@@ -71,7 +71,7 @@
     border-color 0.2s ease;
 }
 
-.primary {
+.introduction__primary {
   color: var(--on-accent);
   background: var(--accent-intro);
 
@@ -81,7 +81,7 @@
   }
 }
 
-.secondary {
+.introduction__secondary {
   color: var(--text);
   border: 1px solid var(--border);
 
@@ -91,7 +91,7 @@
 }
 
 @media (max-width: 600px) {
-  .availability {
+  .introduction__availability {
     order: -1;
   }
 }

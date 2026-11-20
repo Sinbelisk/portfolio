@@ -116,12 +116,37 @@ Para cambiar el contenido de la plantilla, edita `records.ts`. No accedas a
   - `color-mix(in oklab, ...)` para tintes y bordes derivados del acento.
   - `clamp()` para tipografía y espaciado fluidos.
   - Anidamiento (`&`) dentro de las reglas cuando aporte claridad.
-- Clases en **camelCase** para poder usar `styles.nombreClase`.
-- **Acento por sección**: cada bloque usa `<Section accent="...">`, que fija
-  `--accent`. Los estilos de la sección heredan ese acento; las tarjetas y tags
-  lo consumen vía `var(--accent)`. Al añadir una sección nueva, registra su
-  acento en `Styles/Components/ui/Section.module.css` y define el color en
-  `global.css` (light y dark).
+- Clases en **BEM** y kebab-case (`block`, `block__element`, `block--modifier`)
+  dentro de **CSS Modules**. Como los nombres llevan guiones, accede **siempre**
+  con notación de corchetes: `styles['project-card__title']` (nunca
+  `styles.project-card__title`, que TypeScript interpreta como una resta).
+
+### Convención BEM
+
+- **Bloque**: la raíz del componente, en kebab-case (`header`, `project-card`).
+  Contiene sus estilos base.
+- **Elemento**: `bloque__elemento` (`project-card__title`). No encadenes
+  elementos (`bloque__a__b`); si necesitas más profundidad, crea otro bloque o
+  un elemento del bloque raíz.
+- **Modificador**: `bloque--modificador` (`section--about`,
+  `back-to-top--visible`). No uses atributos `data-*` como sustituto de
+  modificadores. Sí se permite estilizar estados semánticos con pseudoclases o
+  atributos ARIA (`:hover`, `:focus-visible`, `[aria-current]`).
+- Cada elemento del DOM con estilos propios necesita su **propia clase**. No
+  estilices hijos con selectores de etiqueta (`.card a`, `.card p`): usa
+  `.card__link`, `.card__paragraph`.
+- No repitas el nombre del bloque en el elemento: `tag-list__item`, no
+  `tag-list__tag`.
+- Para aplicar estilos de un contexto a un bloque reutilizable, **mezcla**
+  clases: `styles['availability-badge']` + `styles['introduction__availability']`.
+
+- **Acento por sección**: cada bloque usa `<Section accent="...">`, que añade la
+  clase modificadora `section--<accent>` y fija `--accent`. Los estilos de la
+  sección heredan ese acento; las tarjetas y tags lo consumen vía
+  `var(--accent)`. Al añadir una sección nueva, amplía la unión `SectionAccent`
+  en `Section.tsx`, registra su modificador en
+  `Styles/Components/ui/Section.module.css` y define el color en `global.css`
+  (light y dark).
 - Los estilos de un componente van **exclusivamente** en su CSS Module; no
   metas estilos de componente en `global.css` (solo variables, reset y tema).
 
@@ -159,7 +184,10 @@ Añade además `aria-label` en elementos interactivos sin texto visible y respet
 
 1. Crea `src/Components/<grupo>/Nombre.tsx` con `interface NombreProps`.
 2. Crea `src/Styles/Components/<grupo>/Nombre.module.css`.
-3. Usa HTML semántico y evita `div` si existe una etiqueta más adecuada.
-4. Si consume datos, hazlo vía `Data/api.ts` (no de `records.ts` directamente).
-5. Registra el acento en `Section` + `global.css` si es una sección nueva.
-6. Ejecuta `pnpm lint` y `pnpm build`.
+3. Nombra el bloque en kebab-case y sus elementos `bloque__elemento`; accede a
+   ellos con `styles['...']`. Añade modificadores `bloque--modificador` cuando
+   haya variantes.
+4. Usa HTML semántico y evita `div` si existe una etiqueta más adecuada.
+5. Si consume datos, hazlo vía `Data/api.ts` (no de `records.ts` directamente).
+6. Registra el acento en `Section` + `global.css` si es una sección nueva.
+7. Ejecuta `pnpm lint` y `pnpm build`.

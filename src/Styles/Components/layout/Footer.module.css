@@ -3,7 +3,7 @@
   background: var(--page-bg);
 }
 
-.inner {
+.footer__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -16,11 +16,11 @@
   color: var(--text-muted);
 }
 
-.copy {
+.footer__copy {
   margin: 0;
 }
 
-.repoLink {
+.footer__repo-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -44,12 +44,12 @@
   }
 }
 
-.repoIcon {
+.footer__repo-icon {
   width: clamp(1.05rem, 3vw, 1.25rem);
   height: clamp(1.05rem, 3vw, 1.25rem);
 }
 
-.external {
+.footer__external {
   font-size: 0.75em;
   opacity: 0.75;
 }

@@ -10,7 +10,7 @@ interface ProjectsProps {
 function Projects({ projects }: ProjectsProps) {
   return (
     <Section id="projects" title="Proyectos" accent="projects">
-      <ul className={styles.grid}>
+      <ul className={styles['projects']}>
         {projects.map((project) => (
           <li key={project.id}>
             <ProjectCard project={project} />

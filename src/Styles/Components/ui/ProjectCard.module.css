@@ -1,4 +1,4 @@
-.card {
+.project-card {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -18,32 +18,32 @@
   }
 }
 
-.head {
+.project-card__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.title {
+.project-card__title {
   margin: 0;
   font-size: 1.15rem;
 }
 
-.date {
+.project-card__date {
   flex-shrink: 0;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
 
-.meta {
+.project-card__meta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
 }
 
-.badge {
+.project-card__badge {
   padding: 0.15rem 0.5rem;
   border: 0px solid color-mix(in oklab, var(--accent) 35%, transparent);
   border-radius: var(--radius-pill);
@@ -54,24 +54,24 @@
   color: var(--accent);
 }
 
-.description {
+.project-card__description {
   margin: 0;
   font-size: 0.95rem;
   color: var(--text-muted);
 }
 
-.roles {
+.project-card__roles {
   margin: 0;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.rolesLabel {
+.project-card__roles-label {
   font-weight: 600;
   color: var(--accent);
 }
 
-.repo {
+.project-card__repo {
   align-self: flex-start;
   margin-top: auto;
   font-size: 0.9rem;

@@ -12,8 +12,7 @@ export const profile: Profile = {
   role: "Desarrollador de software",
   tagline:
     "Desarrollador de software con base en Java y Spring Boot. Quiero crecer en backend, aunque también me manejo en frontend con React y TypeScript/JavaScript u otras tecnologías.",
-  about:
-    "Soy Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, entusiasta del software libre y del código abierto. Me interesan sobre todo el backend, la programación de bajo nivel y el funcionamiento interno de los sistemas informáticos: me gusta entender cómo funcionan las cosas por dentro. Actualmente curso el segundo año de Desarrollo de Aplicaciones Web.",
+  about: `Soy Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, entusiasta del software libre y del código abierto. Me interesan sobre todo el backend, la programación de bajo nivel y el funcionamiento interno de los sistemas informáticos: me gusta entender cómo funcionan las cosas por dentro. Actualmente curso el segundo año de Desarrollo de Aplicaciones Web.`,
   contactMessage:
     "Actualmente estoy abierto a nuevas oportunidades. Si buscas un desarrollador para tu equipo, escríbeme.",
   socialMessage: "Puedes ver más de mi código y trabajo en:",
@@ -22,7 +21,7 @@ export const profile: Profile = {
   repoUrl: "https://codeberg.org/Sinbelisk/portfolio",
 };
 
-export const brandName = "v1.0";
+export const brandName = "v1.1";
 
 export const navLinks: NavLink[] = [
   { label: "Inicio", href: "#home" },

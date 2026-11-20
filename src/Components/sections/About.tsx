@@ -16,16 +16,18 @@ function About({ profile }: AboutProps) {
 
   return (
     <Section id="about" title="Sobre mí" accent="about">
-      <div className={styles.body}>
-        <div className={styles.text}>
+      <div className={styles['about']}>
+        <div className={styles['about__text']}>
           {paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+            <p key={index} className={styles['about__paragraph']}>
+              {paragraph}
+            </p>
           ))}
         </div>
-        <figure className={styles.portrait}>
+        <figure className={styles['about__portrait']}>
           {portraitFailed ? (
             <svg
-              className={styles.placeholder}
+              className={styles['about__placeholder']}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -39,6 +41,7 @@ function About({ profile }: AboutProps) {
             </svg>
           ) : (
             <img
+              className={styles['about__image']}
               src={PORTRAIT_URL}
               alt={`Retrato de ${profile.name}`}
               onError={() => setPortraitFailed(true)}

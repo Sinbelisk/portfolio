@@ -9,8 +9,8 @@ function AvailabilityBadge({ available, className }: AvailabilityBadgeProps) {
   if (!available) return null;
 
   return (
-    <span className={className ? `${styles.badge} ${className}` : styles.badge}>
-      <span className={styles.dot} aria-hidden />
+    <span className={className ? `${styles['availability-badge']} ${className}` : styles['availability-badge']}>
+      <span className={styles['availability-badge__dot']} aria-hidden />
       Disponible para trabajar
     </span>
   );

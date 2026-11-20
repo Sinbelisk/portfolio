@@ -19,20 +19,20 @@ function ProjectCard({ project }: ProjectCardProps) {
   } = project;
 
   return (
-    <article className={styles.card}>
-      <header className={styles.head}>
-        <h3 className={styles.title}>{title}</h3>
-        <div className={styles.meta}>
-          {developing && <span className={styles.badge}>Desarrollando</span>}
-          <time className={styles.date} dateTime={date}>
+    <article className={styles['project-card']}>
+      <header className={styles['project-card__head']}>
+        <h3 className={styles['project-card__title']}>{title}</h3>
+        <div className={styles['project-card__meta']}>
+          {developing && <span className={styles['project-card__badge']}>Desarrollando</span>}
+          <time className={styles['project-card__date']} dateTime={date}>
             {dateLabel}
           </time>
         </div>
       </header>
-      <p className={styles.description}>{description}</p>
+      <p className={styles['project-card__description']}>{description}</p>
       {roles && roles.length > 0 && (
-        <p className={styles.roles}>
-          <span className={styles.rolesLabel}>
+        <p className={styles['project-card__roles']}>
+          <span className={styles['project-card__roles-label']}>
             {roles.length === 1 ? "Rol" : "Roles"}:
           </span>{" "}
           {roles.join(", ")}
@@ -41,7 +41,7 @@ function ProjectCard({ project }: ProjectCardProps) {
       <TagList items={technologies} />
       {repoUrl && (
         <a
-          className={styles.repo}
+          className={styles['project-card__repo']}
           href={repoUrl}
           target="_blank"
           rel="noreferrer"

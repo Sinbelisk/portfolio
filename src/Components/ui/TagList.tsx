@@ -6,9 +6,9 @@ interface TagListProps {
 
 function TagList({ items }: TagListProps) {
   return (
-    <ul className={styles.list}>
+    <ul className={styles['tag-list']}>
       {items.map((item) => (
-        <li key={item} className={styles.tag}>
+        <li key={item} className={styles['tag-list__item']}>
           {item}
         </li>
       ))}

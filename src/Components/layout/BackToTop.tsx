@@ -14,10 +14,13 @@ function BackToTop() {
 
   return (
     <a
-      className={styles.button}
+      className={
+        visible
+          ? `${styles['back-to-top']} ${styles['back-to-top--visible']}`
+          : styles['back-to-top']
+      }
       href="#top"
       aria-label="Volver arriba"
-      data-visible={visible ? "true" : "false"}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
     >

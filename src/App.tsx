@@ -45,8 +45,8 @@ function App() {
     setTheme((current) => (current === "light" ? "dark" : "light"));
 
   return (
-    <div className={styles.page} id="top">
-      <a className={styles.skipLink} href="#main">
+    <div className={styles['app']} id="top">
+      <a className={styles['app__skip-link']} href="#main">
         Ir al contenido
       </a>
       <Header
@@ -55,7 +55,7 @@ function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
       />
-      <main className={styles.main} id="main">
+      <main className={styles['app__main']} id="main">
         <Introduction profile={profile} available={isAvailable} />
         <About profile={profile} />
         <Skills groups={skillGroups} />

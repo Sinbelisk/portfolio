@@ -8,12 +8,12 @@ interface SkillListProps {
 // Stylized skill pills: brand icon + name, tinted with the section accent.
 function SkillList({ items }: SkillListProps) {
   return (
-    <ul className={styles.list}>
+    <ul className={styles['skill-list']}>
       {items.map((name) => {
         const Icon = getIcon(name);
         return (
-          <li key={name} className={styles.tag}>
-            <Icon className={styles.icon} aria-hidden focusable={false} />
+          <li key={name} className={styles['skill-list__item']}>
+            <Icon className={styles['skill-list__icon']} aria-hidden focusable={false} />
             {name}
           </li>
         );

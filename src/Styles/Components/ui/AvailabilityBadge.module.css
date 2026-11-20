@@ -1,4 +1,4 @@
-.badge {
+.availability-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -12,7 +12,7 @@
   white-space: nowrap;
 }
 
-.dot {
+.availability-badge__dot {
   flex-shrink: 0;
   width: 0.5rem;
   height: 0.5rem;

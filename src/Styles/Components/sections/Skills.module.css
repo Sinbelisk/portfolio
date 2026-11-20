@@ -1,4 +1,4 @@
-.groups {
+.skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: clamp(1rem, 3vw, 1.5rem);
@@ -7,7 +7,7 @@
   list-style: none;
 }
 
-.group {
+.skills__group {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -17,7 +17,7 @@
   border: 1px solid color-mix(in oklab, var(--accent) 16%, transparent);
 }
 
-.category {
+.skills__category {
   margin: 0;
   padding-bottom: 0.65rem;
   font-size: 0.9rem;

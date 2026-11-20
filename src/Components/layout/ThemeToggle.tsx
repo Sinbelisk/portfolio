@@ -31,7 +31,7 @@ function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   return (
     <button
       type="button"
-      className={styles.toggle}
+      className={styles['theme-toggle']}
       onClick={onToggle}
       aria-pressed={isDark}
       aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}

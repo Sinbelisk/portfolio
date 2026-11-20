@@ -1,4 +1,4 @@
-.list {
+.skill-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -7,7 +7,7 @@
   list-style: none;
 }
 
-.tag {
+.skill-list__item {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -31,7 +31,7 @@
   }
 }
 
-.icon {
+.skill-list__icon {
   flex-shrink: 0;
   width: 1.65rem;
   height: 1.65rem;

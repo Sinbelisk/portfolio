@@ -18,21 +18,26 @@ function Contact({ profile, socialLinks, available }: ContactProps) {
       accent="contact"
       titleExtra={<AvailabilityBadge available={available} />}
     >
-      <p className={styles.lead}>{profile.contactMessage}</p>
-      <div className={styles.primary}>
-        <a className={styles.mail} href={`mailto:${profile.email}`}>
+      <p className={styles['contact']}>{profile.contactMessage}</p>
+      <div className={styles['contact__primary']}>
+        <a className={styles['contact__mail']} href={`mailto:${profile.email}`}>
           Mail me
         </a>
-        <span className={styles.email}>{profile.email}</span>
+        <span className={styles['contact__email']}>{profile.email}</span>
       </div>
-      <p className={styles.socialMessage}>{profile.socialMessage}</p>
-      <ul className={styles.social}>
+      <p className={styles['contact__social-message']}>{profile.socialMessage}</p>
+      <ul className={styles['contact__social']}>
         {socialLinks.map((link) => {
           const Icon = getIcon(link.label);
           return (
             <li key={link.href}>
-              <a href={link.href} target="_blank" rel="noreferrer">
-                <Icon className={styles.icon} aria-hidden focusable={false} />
+              <a
+                className={styles['contact__social-link']}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon className={styles['contact__icon']} aria-hidden focusable={false} />
                 {link.label}
               </a>
             </li>

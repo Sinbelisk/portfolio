@@ -1,4 +1,4 @@
-.button {
+.back-to-top {
   position: fixed;
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 3vw, 2rem);
@@ -19,10 +19,10 @@
   transition:
     opacity 0.25s ease,
     translate 0.25s ease;
+}
 
-  &[data-visible="true"] {
-    opacity: 1;
-    translate: 0 0;
-    pointer-events: auto;
-  }
+.back-to-top--visible {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
 }

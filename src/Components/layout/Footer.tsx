@@ -12,26 +12,26 @@ function Footer({ name, repoUrl }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
-      <div className={styles.inner}>
+    <footer className={styles['footer']}>
+      <div className={styles['footer__inner']}>
         <a
-          className={styles.repoLink}
+          className={styles['footer__repo-link']}
           href={repoUrl}
           target="_blank"
           rel="noreferrer"
           aria-label="Ver el código del portafolio en Codeberg"
         >
           <CodebergIcon
-            className={styles.repoIcon}
+            className={styles['footer__repo-icon']}
             aria-hidden
             focusable={false}
           />
           <span>Código</span>
-          <span className={styles.external} aria-hidden>
+          <span className={styles['footer__external']} aria-hidden>
             ↗
           </span>
         </a>
-        <p className={styles.copy}>
+        <p className={styles['footer__copy']}>
           © {year} {name}
         </p>
       </div>

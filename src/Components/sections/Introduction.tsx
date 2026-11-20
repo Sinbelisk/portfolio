@@ -14,28 +14,28 @@ function Introduction({ profile, available }: IntroductionProps) {
   const { name, role, tagline, location } = profile;
 
   return (
-    <section id="home" className={styles.section}>
-      <div className={styles.roleRow}>
-        <p className={styles.eyebrow}>{role}</p>
-        <p className={styles.location}>
+    <section id="home" className={styles['introduction']}>
+      <div className={styles['introduction__role-row']}>
+        <p className={styles['introduction__eyebrow']}>{role}</p>
+        <p className={styles['introduction__location']}>
           <LocationIcon
-            className={styles.locationIcon}
+            className={styles['introduction__location-icon']}
             aria-hidden
             focusable={false}
           />
           {location}
         </p>
       </div>
-      <h1 className={styles.name}>{name}</h1>
-      <p className={styles.tagline}>{tagline}</p>
-      <div className={styles.actions}>
-        <a className={styles.primary} href="#projects">
+      <h1 className={styles['introduction__name']}>{name}</h1>
+      <p className={styles['introduction__tagline']}>{tagline}</p>
+      <div className={styles['introduction__actions']}>
+        <a className={styles['introduction__primary']} href="#projects">
           Ver proyectos
         </a>
-        <a className={styles.secondary} href="#contact">
+        <a className={styles['introduction__secondary']} href="#contact">
           Contacto
         </a>
-        <AvailabilityBadge available={available} className={styles.availability} />
+        <AvailabilityBadge available={available} className={styles['introduction__availability']} />
       </div>
     </section>
   );

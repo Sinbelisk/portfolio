@@ -14,16 +14,16 @@ function Header({ brandName, navLinks, theme, onToggleTheme }: HeaderProps) {
   const activeHref = useActiveSection(navLinks);
 
   return (
-    <header className={styles.header}>
-      <a className={styles.brand} href="#top">
+    <header className={styles['header']}>
+      <a className={styles['header__brand']} href="#top">
         {brandName}
       </a>
-      <nav className={styles.nav} aria-label="Navegación principal">
-        <ul className={styles.list}>
+      <nav className={styles['header__nav']} aria-label="Navegación principal">
+        <ul className={styles['header__nav-list']}>
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
-                className={styles.link}
+                className={styles['header__link']}
                 href={link.href}
                 aria-current={activeHref === link.href ? "location" : undefined}
               >
@@ -33,7 +33,7 @@ function Header({ brandName, navLinks, theme, onToggleTheme }: HeaderProps) {
           ))}
         </ul>
       </nav>
-      <div className={styles.theme}>
+      <div className={styles['header__toggle']}>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>

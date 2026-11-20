@@ -1,4 +1,4 @@
-.item {
+.experience-item {
   position: relative;
   padding-left: 2rem;
   padding-bottom: clamp(1.5rem, 3vw, 2rem);
@@ -35,31 +35,31 @@
   }
 }
 
-.card {
+.experience-item__card {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
-.period {
+.experience-item__period {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--accent);
 }
 
-.role {
+.experience-item__role {
   margin: 0;
   font-size: 1.1rem;
 }
 
-.company {
+.experience-item__company {
   margin: 0;
   font-weight: 600;
   color: var(--text-muted);
 }
 
-.description {
+.experience-item__description {
   margin: 0.35rem 0 0;
   color: var(--text-muted);
 }

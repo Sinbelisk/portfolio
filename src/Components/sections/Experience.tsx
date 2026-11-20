@@ -10,7 +10,7 @@ interface ExperienceProps {
 function Experience({ items }: ExperienceProps) {
   return (
     <Section id="experience" title="Experiencia laboral" accent="experience">
-      <ol className={styles.timeline}>
+      <ol className={styles['experience']}>
         {items.map((item) => (
           <ExperienceItem key={item.id} item={item} />
         ))}

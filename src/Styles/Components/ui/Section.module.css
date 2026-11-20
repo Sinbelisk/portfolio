@@ -8,27 +8,27 @@
   /* background: color-mix(in oklab, var(--accent) 7%, var(--surface)); */
 }
 
-.section[data-accent="about"] {
+.section--about {
   --accent: var(--accent-about);
 }
 
-.section[data-accent="skills"] {
+.section--skills {
   --accent: var(--accent-skills);
 }
 
-.section[data-accent="projects"] {
+.section--projects {
   --accent: var(--accent-projects);
 }
 
-.section[data-accent="experience"] {
+.section--experience {
   --accent: var(--accent-experience);
 }
 
-.section[data-accent="contact"] {
+.section--contact {
   --accent: var(--accent-contact);
 }
 
-.head {
+.section__head {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -45,7 +45,7 @@
   }
 }
 
-.title {
+.section__title {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.35;

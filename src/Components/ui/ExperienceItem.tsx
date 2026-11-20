@@ -9,14 +9,14 @@ function ExperienceItem({ item }: ExperienceItemProps) {
   const { role, company, startLabel, endLabel, description } = item;
 
   return (
-    <li className={styles.item}>
-      <article className={styles.card}>
-        <p className={styles.period}>
+    <li className={styles['experience-item']}>
+      <article className={styles['experience-item__card']}>
+        <p className={styles['experience-item__period']}>
           <time>{startLabel}</time> — <time>{endLabel}</time>
         </p>
-        <h3 className={styles.role}>{role}</h3>
-        <p className={styles.company}>{company}</p>
-        <p className={styles.description}>{description}</p>
+        <h3 className={styles['experience-item__role']}>{role}</h3>
+        <p className={styles['experience-item__company']}>{company}</p>
+        <p className={styles['experience-item__description']}>{description}</p>
       </article>
     </li>
   );

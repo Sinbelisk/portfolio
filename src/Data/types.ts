@@ -31,7 +31,7 @@ export interface Project {
   dateLabel: string;
   description: string;
   roles?: string[];
-  technologies: string[];
+  tags: string[];
   repoUrl?: string;
   developing?: boolean;
 }

@@ -13,7 +13,7 @@ function ProjectCard({ project }: ProjectCardProps) {
     dateLabel,
     description,
     roles,
-    technologies,
+    tags,
     repoUrl,
     developing = false,
   } = project;
@@ -38,7 +38,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           {roles.join(", ")}
         </p>
       )}
-      <TagList items={technologies} />
+      <TagList items={tags} />
       {repoUrl && (
         <a
           className={styles['project-card__repo']}

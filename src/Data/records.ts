@@ -63,7 +63,7 @@ export const projects: Project[] = [
     dateLabel: "2025",
     description: "Calculadora gráfica web con cálculos a nivel de backend.",
     roles: ["Desarrollador backend", "Autenticación", "Mantenedor"],
-    technologies: ["React", "TypeScript", "Spring", "Java", "Docker"],
+    tags: ["React", "TypeScript", "Spring", "Java", "Docker", "App web"],
     repoUrl: "https://github.com/lPhiNix/aleph-zero-legacy",
   },
   {
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     dateLabel: "2025",
     description:
       "Aplicación web a medida para Bodegas Campos para crear y gestionar formularios de forma dinámica y centralizada.",
-    technologies: ["Java", "Spring Boot", "React", "TypeScript"],
+    tags: ["Java", "Spring Boot", "React", "TypeScript", "App web"],
   },
   {
     id: "scaffold",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     dateLabel: "2026",
     description:
       "Herramienta para desarrolladores que combina una CLI con un lenguaje declarativo para definir, componer y generar proyectos, configuraciones, entornos y artefactos de forma reproducible.",
-    technologies: ["Go"],
+    tags: ["Rust", "CLI"],
     developing: true,
   },
 ];

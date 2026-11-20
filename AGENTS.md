@@ -140,6 +140,13 @@ Para cambiar el contenido de la plantilla, edita `records.ts`. No accedas a
 - Para aplicar estilos de un contexto a un bloque reutilizable, **mezcla**
   clases: `styles['availability-badge']` + `styles['introduction__availability']`.
 
+- **Responsive mobile-first**: los estilos base son los de móvil; las variantes
+  de pantallas grandes se añaden con `@media (min-width: ...)`. No uses
+  `max-width` salvo casos justificados. Breakpoints actuales: `600px` (orden del
+  badge de disponibilidad), `640px` (About) y `760px` (Header y
+  `--header-offset`). Los umbrales se escriben con `.02px` para conservar la
+  paridad al invertir un `max-width` previo.
+
 - **Acento por sección**: cada bloque usa `<Section accent="...">`, que añade la
   clase modificadora `section--<accent>` y fija `--accent`. Los estilos de la
   sección heredan ese acento; las tarjetas y tags lo consumen vía
@@ -188,6 +195,7 @@ Añade además `aria-label` en elementos interactivos sin texto visible y respet
    ellos con `styles['...']`. Añade modificadores `bloque--modificador` cuando
    haya variantes.
 4. Usa HTML semántico y evita `div` si existe una etiqueta más adecuada.
-5. Si consume datos, hazlo vía `Data/api.ts` (no de `records.ts` directamente).
-6. Registra el acento en `Section` + `global.css` si es una sección nueva.
-7. Ejecuta `pnpm lint` y `pnpm build`.
+5. Escribe primero los estilos móviles y amplía con `@media (min-width: ...)`.
+6. Si consume datos, hazlo vía `Data/api.ts` (no de `records.ts` directamente).
+7. Registra el acento en `Section` + `global.css` si es una sección nueva.
+8. Ejecuta `pnpm lint` y `pnpm build`.

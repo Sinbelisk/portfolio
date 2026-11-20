@@ -1,6 +1,6 @@
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  grid-template-columns: 1fr;
   align-items: start;
   gap: clamp(1.5rem, 4vw, 3rem);
 }
@@ -21,10 +21,10 @@
 }
 
 .about__portrait {
-  justify-self: end;
+  justify-self: center;
   margin: 0;
   width: 100%;
-  max-width: 12rem;
+  max-width: 9rem;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -47,13 +47,13 @@
   height: 40%;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640.02px) {
   .about {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   }
 
   .about__portrait {
-    justify-self: center;
-    max-width: 9rem;
+    justify-self: end;
+    max-width: 12rem;
   }
 }

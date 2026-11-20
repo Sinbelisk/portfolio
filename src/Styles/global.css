@@ -28,7 +28,8 @@
   --radius-pill: 8px;
   --content-width: 1120px;
   --header-height: 4rem;
-  --header-offset: 5rem;
+  /* Mobile default: header wraps to two rows */
+  --header-offset: 8rem;
 
   font: 16px/1.65 var(--font-sans);
   color: var(--text);
@@ -102,10 +103,10 @@ a {
   border-radius: 6px;
 }
 
-@media (max-width: 760px) {
+@media (min-width: 760.02px) {
   :root {
-    /* The header wraps to two rows, so the anchor offset grows */
-    --header-offset: 8rem;
+    /* Single-row header: smaller anchor offset */
+    --header-offset: 5rem;
   }
 }
 

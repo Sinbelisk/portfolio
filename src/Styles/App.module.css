@@ -5,14 +5,19 @@
 }
 
 .app__main {
-  width: min(100% - 2rem, var(--content-width));
+  width: min(100%);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  /* gap: clamp(2.5rem, 7vw, 5.5rem); */
   padding-inline: clamp(1rem, 3vw, 2.5rem);
   padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 10vw, 7rem);
   background: var(--content-bg);
+}
+
+@media (min-width: 640.02px) {
+  .app__main {
+    width: min(100% - 2rem, var(--content-width));
+  }
 }
 
 .app__skip-link {

@@ -1,201 +1,200 @@
 # AGENTS.md
 
-Guía para agentes que trabajen en este repositorio.
+Guide for agents working in this repository.
 
-## Descripción
+## Description
 
-Portafolio personal de una sola página
-(SPA) construida con **React 19 + TypeScript + Vite**.
+Single-page personal portfolio (SPA) built with **React 19 + TypeScript + Vite**.
 
-**Regla de oro: no añadir dependencias.** Usa solo lo que ya trae el scaffold
-(React, Vite, TypeScript, ESLint). No instales librerías de UI, animación,
-estado ni CSS, a no ser que indique lo contrario.
+**Golden rule: do not add dependencies.** Use only what the scaffold already
+provides (React, Vite, TypeScript, ESLint). Do not install UI, animation, state
+or CSS libraries unless stated otherwise.
 
-**Única excepción: iconos.** Se permite `react-icons` para los logos de marca
-que usa la web (habilidades, enlace al repositorio en el footer, etc.). Los
-componentes de icono se importan de forma nombrada (tree-shaking) y se
-centralizan en `src/Data/iconsMap.ts`, un registro plano
-`nombre normalizado → icono`. Los nombres son simples `string`; el icono se
-resuelve al vuelo con `getIcon(name)` desde `Data/api.ts` y, si no hay entrada,
-cae en un icono genérico. Para añadir un icono, registra su nombre normalizado
-en `iconsMap.ts`. No importes iconos de la librería fuera de ese mapa ni
-consumas `iconsMap.ts` directamente desde los componentes.
+**Single exception: icons.** `react-icons` is allowed for the brand logos used
+by the site (skills, repository link in the footer, etc.). Icon components are
+imported as named exports (tree-shaking) and centralized in
+`src/Data/iconsMap.ts`, a flat `normalized name → icon` registry. Names are
+plain `string`s; the icon is resolved on the fly with `getIcon(name)` from
+`Data/api.ts` and, if there is no entry, falls back to a generic icon. To add an
+icon, register its normalized name in `iconsMap.ts`. Do not import icons from
+the library outside that map, and do not consume `iconsMap.ts` directly from
+components.
 
-## Comandos
+## Commands
 
 ```bash
 pnpm install
-pnpm dev      # servidor de desarrollo
-pnpm build    # type-check (tsc -b) + build de producción (vite build)
+pnpm dev      # development server
+pnpm build    # type-check (tsc -b) + production build (vite build)
 pnpm lint     # ESLint
-pnpm preview  # sirve el build
+pnpm preview  # serves the build
 ```
 
-Antes de dar por terminado un cambio, ejecuta `pnpm lint` y `pnpm build` (deben
-pasar sin errores).
+Before considering a change finished, run `pnpm lint` and `pnpm build` (they
+must pass without errors).
 
-## Estructura
+## Structure
 
 ```shell
 src/
-├── main.tsx          # entrada; resuelve el tema antes del primer render
-├── App.tsx           # layout y estado de tema
-├── hooks/            # hooks reutilizables (useActiveSection)
+├── main.tsx          # entry point; resolves the theme before the first render
+├── App.tsx           # layout and theme state
+├── hooks/            # reusable hooks (useActiveSection)
 ├── Components/
-│   ├── layout/       # estructura de la página (Header, ThemeToggle, BackToTop)
-│   ├── sections/     # secciones del body (Introduction, About, Skills, ...)
-│   └── ui/           # piezas reutilizables (Section, TagList, ProjectCard, ...)
+│   ├── layout/       # page structure (Header, ThemeToggle, BackToTop)
+│   ├── sections/     # body sections (Introduction, About, Skills, ...)
+│   └── ui/           # reusable pieces (Section, TagList, ProjectCard, ...)
 ├── Data/
-│   ├── api.ts        # expone las queries y operaciones de datos
-│   ├── records.ts    # datos consumidos por la api
-│   ├── iconsMap.ts   # registro plano de iconos de la web
-│   └── types.ts      # interfaces de tipos
+│   ├── api.ts        # exposes data queries and operations
+│   ├── records.ts    # data consumed by the api
+│   ├── iconsMap.ts   # flat registry of site icons
+│   └── types.ts      # type interfaces
 └── Styles/
-    ├── global.css    # variables globales, tema claro/oscuro y reset
+    ├── global.css    # global variables, light/dark theme and reset
     ├── App.module.css
-    └── Components/   # espejo 1:1 de Components/ (CSS Modules)
+    └── Components/   # 1:1 mirror of Components/ (CSS Modules)
         ├── layout/
         ├── sections/
         └── ui/
 ```
 
-- La raíz de `src/` deja `App.tsx`, `main.tsx` y `hooks/`.
-- `Components/` se organiza en `layout/`, `sections/` y `ui/` para no
-  amontonar archivos. Si añades un subgrupo nuevo, crea el directorio
-  espejo correspondiente en `Styles/Components/`.
-- `hooks/` alberga hooks reutilizables; p. ej. `useActiveSection`, que resalta
-  el enlace activo del nav.
+- The root of `src/` keeps `App.tsx`, `main.tsx` and `hooks/`.
+- `Components/` is organized into `layout/`, `sections/` and `ui/` to avoid
+  piling up files. If you add a new subgroup, create the corresponding mirror
+  directory in `Styles/Components/`.
+- `hooks/` holds reusable hooks; e.g. `useActiveSection`, which highlights the
+  active nav link.
 
-## Convenciones de código
+## Code conventions
 
-- **Código en inglés, UI en español.** Nombres de archivos, identificadores,
-  variables, tipos y tipos de archivo en inglés. El texto visible al usuario
-  (labels, botones, mensajes) en español con contenido _lorem ipsum_.
-- **Comentarios**: breves y en inglés. Solo cuando aportan valor.
-- **Props y tipos**: declara **interfaces TS** para las props de cada
-  componente (`interface XxxProps`) y para los modelos de datos. Evita `type`
-  para objetos; resérvalo para uniones (p. ej. `Theme`).
-- **Exportaciones**: los componentes usan `export default`. La capa `Data/api.ts`
-  usa exports nombrados.
-- **Evita el abuso de `div`.** Usa HTML semántico: `header`, `nav`, `main`,
+- **Code in English, UI in Spanish.** File names, identifiers, variables, types
+  and file types in English. User-visible text (labels, buttons, messages) in
+  Spanish with _lorem ipsum_ content.
+- **Comments**: brief and in English. Only when they add value.
+- **Props and types**: declare **TS interfaces** for each component's props
+  (`interface XxxProps`) and for data models. Avoid `type` for objects; reserve
+  it for unions (e.g. `Theme`).
+- **Exports**: components use `export default`. The `Data/api.ts` layer uses
+  named exports.
+- **Avoid overusing `div`.** Use semantic HTML: `header`, `nav`, `main`,
   `section`, `article`, `ul`/`ol`/`li`, `time`, `address`, etc.
 
-### TypeScript (restricciones activas)
+### TypeScript (active restrictions)
 
-`tsconfig.app.json` activa opciones que condicionan cómo escribes el código:
+`tsconfig.app.json` enables options that shape how you write code:
 
-- `verbatimModuleSyntax` → importa tipos con `import type { ... } from '...'`.
-- `erasableSyntaxOnly` → **no** uses `enum` ni `namespace`; usa uniones de
-  literales o interfaces.
-- `noUnusedLocals` / `noUnusedParameters` → sin variables ni parámetros sin usar.
+- `verbatimModuleSyntax` → import types with `import type { ... } from '...'`.
+- `erasableSyntaxOnly` → do **not** use `enum` or `namespace`; use literal
+  unions or interfaces.
+- `noUnusedLocals` / `noUnusedParameters` → no unused variables or parameters.
 - `noFallthroughCasesInSwitch`.
 
-## Capa de datos (`Data/`)
+## Data layer (`Data/`)
 
-El flujo es unidireccional: los componentes **solo** leen a través de
-`Data/api.ts`.
+The flow is unidirectional: components **only** read through `Data/api.ts`.
 
-- `types.ts`: interfaces de los modelos (`Profile`, `Project`, `SkillGroup`,
+- `types.ts`: model interfaces (`Profile`, `Project`, `SkillGroup`,
   `ExperienceItem`, `NavLink`, `SocialLink`, `Theme`).
-- `records.ts`: contenido estático de ejemplo (_lorem ipsum_).
-- `iconsMap.ts`: registro plano de iconos (`nombre normalizado → icono`). Es el
-  único punto que importa `react-icons`.
-- `api.ts`: funciones de consulta síncronas (`getProfile`, `getProjects`,
-  `getIcon`, …) que exponen los registros.
+- `records.ts`: static sample content (_lorem ipsum_).
+- `iconsMap.ts`: flat icon registry (`normalized name → icon`). It is the only
+  place that imports `react-icons`.
+- `api.ts`: synchronous query functions (`getProfile`, `getProjects`,
+  `getIcon`, …) that expose the records.
 
-Para cambiar el contenido de la plantilla, edita `records.ts`. No accedas a
-`records.ts` ni a `iconsMap.ts` directamente desde los componentes: usa la api.
+To change the template's content, edit `records.ts`. Do not access `records.ts`
+or `iconsMap.ts` directly from components: use the api.
 
-## Estilos (`Styles/`)
+## Styles (`Styles/`)
 
-- Un archivo **CSS Module** por componente, en la ruta espejo dentro de
-  `Styles/Components/`. Se importa con `import styles from '../../Styles/...'`.
-- Usa **CSS moderno**:
-  - Variables CSS globales (`--bg`, `--text`, `--accent-*`, `--radius`, …) definidas
-    en `Styles/global.css`.
-  - `color-mix(in oklab, ...)` para tintes y bordes derivados del acento.
-  - `clamp()` para tipografía y espaciado fluidos.
-  - Anidamiento (`&`) dentro de las reglas cuando aporte claridad.
-- Clases en **BEM** y kebab-case (`block`, `block__element`, `block--modifier`)
-  dentro de **CSS Modules**. Como los nombres llevan guiones, accede **siempre**
-  con notación de corchetes: `styles['project-card__title']` (nunca
-  `styles.project-card__title`, que TypeScript interpreta como una resta).
+- One **CSS Module** per component, in the mirror path inside
+  `Styles/Components/`. It is imported with
+  `import styles from '../../Styles/...'`.
+- Use **modern CSS**:
+  - Global CSS variables (`--bg`, `--text`, `--accent-*`, `--radius`, …) defined
+    in `Styles/global.css`.
+  - `color-mix(in oklab, ...)` for accent-derived tints and borders.
+  - `clamp()` for fluid typography and spacing.
+  - Nesting (`&`) inside rules when it improves clarity.
+- Classes in **BEM** and kebab-case (`block`, `block__element`,
+  `block--modifier`) inside **CSS Modules**. Because names contain hyphens,
+  **always** access them with bracket notation: `styles['project-card__title']`
+  (never `styles.project-card__title`, which TypeScript reads as a subtraction).
 
-### Convención BEM
+### BEM convention
 
-- **Bloque**: la raíz del componente, en kebab-case (`header`, `project-card`).
-  Contiene sus estilos base.
-- **Elemento**: `bloque__elemento` (`project-card__title`). No encadenes
-  elementos (`bloque__a__b`); si necesitas más profundidad, crea otro bloque o
-  un elemento del bloque raíz.
-- **Modificador**: `bloque--modificador` (`section--about`,
-  `back-to-top--visible`). No uses atributos `data-*` como sustituto de
-  modificadores. Sí se permite estilizar estados semánticos con pseudoclases o
-  atributos ARIA (`:hover`, `:focus-visible`, `[aria-current]`).
-- Cada elemento del DOM con estilos propios necesita su **propia clase**. No
-  estilices hijos con selectores de etiqueta (`.card a`, `.card p`): usa
-  `.card__link`, `.card__paragraph`.
-- No repitas el nombre del bloque en el elemento: `tag-list__item`, no
+- **Block**: the component root, in kebab-case (`header`, `project-card`). It
+  holds its base styles.
+- **Element**: `block__element` (`project-card__title`). Do not chain elements
+  (`block__a__b`); if you need more depth, create another block or an element of
+  the root block.
+- **Modifier**: `block--modifier` (`section--about`, `back-to-top--visible`). Do
+  not use `data-*` attributes as a substitute for modifiers. Styling semantic
+  states with pseudo-classes or ARIA attributes (`:hover`, `:focus-visible`,
+  `[aria-current]`) is allowed.
+- Every DOM element with its own styles needs its **own class**. Do not style
+  children with tag selectors (`.card a`, `.card p`): use `.card__link`,
+  `.card__paragraph`.
+- Do not repeat the block name in the element: `tag-list__item`, not
   `tag-list__tag`.
-- Para aplicar estilos de un contexto a un bloque reutilizable, **mezcla**
-  clases: `styles['availability-badge']` + `styles['introduction__availability']`.
+- To apply styles from a context to a reusable block, **mix** classes:
+  `styles['availability-badge']` + `styles['introduction__availability']`.
 
-- **Responsive mobile-first**: los estilos base son los de móvil; las variantes
-  de pantallas grandes se añaden con `@media (min-width: ...)`. No uses
-  `max-width` salvo casos justificados. Breakpoints actuales: `600px` (orden del
-  badge de disponibilidad), `640px` (About) y `760px` (Header y
-  `--header-offset`). Los umbrales se escriben con `.02px` para conservar la
-  paridad al invertir un `max-width` previo.
+- **Mobile-first responsive**: base styles are the mobile ones; large-screen
+  variants are added with `@media (min-width: ...)`. Do not use `max-width`
+  except in justified cases. Current breakpoints: `600px` (availability badge
+  order), `640px` (About) and `760px` (Header and `--header-offset`). Thresholds
+  are written with `.02px` to preserve parity when inverting a previous
+  `max-width`.
 
-- **Acento por sección**: cada bloque usa `<Section accent="...">`, que añade la
-  clase modificadora `section--<accent>` y fija `--accent`. Los estilos de la
-  sección heredan ese acento; las tarjetas y tags lo consumen vía
-  `var(--accent)`. Al añadir una sección nueva, amplía la unión `SectionAccent`
-  en `Section.tsx`, registra su modificador en
-  `Styles/Components/ui/Section.module.css` y define el color en `global.css`
-  (light y dark).
-- Los estilos de un componente van **exclusivamente** en su CSS Module; no
-  metas estilos de componente en `global.css` (solo variables, reset y tema).
+- **Accent per section**: every block uses `<Section accent="...">`, which adds
+  the `section--<accent>` modifier class and sets `--accent`. The section's
+  styles inherit that accent; cards and tags consume it via `var(--accent)`.
+  When adding a new section, extend the `SectionAccent` union in `Section.tsx`,
+  register its modifier in `Styles/Components/ui/Section.module.css` and define
+  the color in `global.css` (light and dark).
+- A component's styles go **exclusively** in its CSS Module; do not put
+  component styles in `global.css` (only variables, reset and theme).
 
-## Tema claro/oscuro
+## Light/dark theme
 
-- `main.tsx` fija `document.documentElement.dataset.theme` antes del primer
-  render (`localStorage` → fallback a `prefers-color-scheme`).
-- `App.tsx` mantiene el estado y lo persiste; `Header`/`ThemeToggle` lo exponen.
-- El tema se define en `Styles/global.css` con `:root` (claro) y
-  `:root[data-theme='dark']` (oscuro). Añade variables nuevas en **ambos** bloques.
+- `main.tsx` sets `document.documentElement.dataset.theme` before the first
+  render (`localStorage` → fallback to `prefers-color-scheme`).
+- `App.tsx` holds the state and persists it; `Header`/`ThemeToggle` expose it.
+- The theme is defined in `Styles/global.css` with `:root` (light) and
+  `:root[data-theme='dark']` (dark). Add new variables to **both** blocks.
 
-## Accesibilidad y UX (heurísticas de Nielsen)
+## Accessibility and UX (Nielsen heuristics)
 
-El proyecto aplica las 10 heurísticas. Mantén estas garantías:
+The project applies the 10 heuristics. Keep these guarantees:
 
-1. **Estado del sistema**: enlace de nav activo vía `aria-current="location"`
-   (scroll-spy en el hook `hooks/useActiveSection.ts`); feedback en hover/focus.
-2. **Mundo real**: etiquetas en español y lenguaje claro.
-3. **Control y libertad**: skip-link "Ir al contenido" y botón "volver arriba".
-4. **Consistencia**: reutiliza `Section`, `TagList`, botones y tokens de estilo.
-5. **Prevención de errores**: enlaces externos con `target="_blank"` +
-   `rel="noreferrer"`; el enlace a repo es opcional (`repoUrl?`).
-6. **Reconocimiento**: navegación siempre visible (en móvil, scrollable; nunca
-   se oculta con `display: none`).
-7. **Flexibilidad y eficiencia**: `:focus-visible` global, navegación por
-   teclado, `scroll-padding-top` para el offset del header.
-8. **Diseño minimalista**: jerarquía visual clara y espaciado consistente.
-9. **Ayuda a reconocer errores**: `mailto:` y enlaces con texto explícito.
-10. **Ayuda y documentación**: `aria-label`/`title` en controles y este README/AGENTS.
+1. **System status**: active nav link via `aria-current="location"` (scroll-spy
+   in the `hooks/useActiveSection.ts` hook); hover/focus feedback.
+2. **Match the real world**: Spanish labels and plain language.
+3. **User control and freedom**: "Ir al contenido" skip link and "volver
+   arriba" button.
+4. **Consistency**: reuse `Section`, `TagList`, buttons and style tokens.
+5. **Error prevention**: external links with `target="_blank"` +
+   `rel="noreferrer"`; the repo link is optional (`repoUrl?`).
+6. **Recognition**: navigation always visible (on mobile, scrollable; never
+   hidden with `display: none`).
+7. **Flexibility and efficiency**: global `:focus-visible`, keyboard navigation,
+   `scroll-padding-top` for the header offset.
+8. **Minimalist design**: clear visual hierarchy and consistent spacing.
+9. **Help users recognize errors**: `mailto:` and links with explicit text.
+10. **Help and documentation**: `aria-label`/`title` on controls and this
+    README/AGENTS.
 
-Añade además `aria-label` en elementos interactivos sin texto visible y respeta
-`prefers-reduced-motion` (ya cubierto en `global.css`).
+Also add `aria-label` to interactive elements without visible text and respect
+`prefers-reduced-motion` (already covered in `global.css`).
 
-## Al crear un componente nuevo
+## When creating a new component
 
-1. Crea `src/Components/<grupo>/Nombre.tsx` con `interface NombreProps`.
-2. Crea `src/Styles/Components/<grupo>/Nombre.module.css`.
-3. Nombra el bloque en kebab-case y sus elementos `bloque__elemento`; accede a
-   ellos con `styles['...']`. Añade modificadores `bloque--modificador` cuando
-   haya variantes.
-4. Usa HTML semántico y evita `div` si existe una etiqueta más adecuada.
-5. Escribe primero los estilos móviles y amplía con `@media (min-width: ...)`.
-6. Si consume datos, hazlo vía `Data/api.ts` (no de `records.ts` directamente).
-7. Registra el acento en `Section` + `global.css` si es una sección nueva.
-8. Ejecuta `pnpm lint` y `pnpm build`.
+1. Create `src/Components/<group>/Name.tsx` with `interface NameProps`.
+2. Create `src/Styles/Components/<group>/Name.module.css`.
+3. Name the block in kebab-case and its elements `block__element`; access them
+   with `styles['...']`. Add `block--modifier` modifiers when there are variants.
+4. Use semantic HTML and avoid `div` if a more suitable tag exists.
+5. Write mobile styles first and extend with `@media (min-width: ...)`.
+6. If it consumes data, do it through `Data/api.ts` (not `records.ts` directly).
+7. Register the accent in `Section` + `global.css` if it is a new section.
+8. Run `pnpm lint` and `pnpm build`.

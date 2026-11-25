@@ -48,7 +48,10 @@
   margin: 0;
   padding: 0 0 0.25rem;
   list-style: none;
-  overflow-x: auto;
+  overflow-x: scroll;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.6rem;
 }
 
 .header__link {

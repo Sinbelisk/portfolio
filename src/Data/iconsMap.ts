@@ -1,4 +1,4 @@
-import type { IconType } from "react-icons";
+import type { MapIcon } from "./types";
 import { DiJava } from "react-icons/di";
 import { GrOracle } from "react-icons/gr";
 import {
@@ -28,35 +28,34 @@ import {
 } from "react-icons/si";
 import { TbMapPin } from "react-icons/tb";
 
-// Plain registry of every icon used on the site: normalized name -> icon.
-// Consume it through `getIcon` in `Data/api.ts`, never import this directly.
-export const iconMap: Record<string, IconType> = {
-  ts: SiTypescript,
-  typescript: SiTypescript,
-  js: SiJavascript,
-  javascript: SiJavascript,
-  java: DiJava,
-  go: SiGo,
-  python: SiPython,
-  react: SiReact,
-  vite: SiVite,
-  css: SiCss,
-  cssmodules: SiCssmodules,
-  html: SiHtml5,
-  nodejs: SiNodedotjs,
-  express: SiExpress,
-  postgresql: SiPostgresql,
-  redis: SiRedis,
-  git: SiGit,
-  github: SiGithub,
-  docker: SiDocker,
-  linux: SiLinux,
-  figma: SiFigma,
-  springboot: SiSpringboot,
-  laravel: SiLaravel,
-  php: SiPhp,
-  mysql: SiMysql,
-  sql: GrOracle,
-  codeberg: SiCodeberg,
-  location: TbMapPin,
+// Plain registry of every icon used on the site: icon + brand color.
+export const iconMap: Record<string, MapIcon> = {
+  ts: { icon: SiTypescript, color: "#3178C6" },
+  typescript: { icon: SiTypescript, color: "#3178C6" },
+  js: { icon: SiJavascript, color: "#F7DF1E" },
+  javascript: { icon: SiJavascript, color: "#F7DF1E" },
+  java: { icon: DiJava, color: "#007396" },
+  go: { icon: SiGo, color: "#00ADD8" },
+  python: { icon: SiPython, color: "#3776AB" },
+  react: { icon: SiReact, color: "#61DAFB" },
+  vite: { icon: SiVite, color: "#646CFF" },
+  css: { icon: SiCss, color: "#663399" },
+  cssmodules: { icon: SiCssmodules, color: "#000000" },
+  html: { icon: SiHtml5, color: "#E34F26" },
+  nodejs: { icon: SiNodedotjs, color: "#5FA04E" },
+  express: { icon: SiExpress, color: "#000000" },
+  postgresql: { icon: SiPostgresql, color: "#4169E1" },
+  redis: { icon: SiRedis, color: "#FF4438" },
+  git: { icon: SiGit, color: "#F05032" },
+  github: { icon: SiGithub, color: "#181717" },
+  docker: { icon: SiDocker, color: "#2496ED" },
+  linux: { icon: SiLinux, color: "#00000" },
+  figma: { icon: SiFigma, color: "#F24E1E" },
+  springboot: { icon: SiSpringboot, color: "#6DB33F" },
+  laravel: { icon: SiLaravel, color: "#FF2D20" },
+  php: { icon: SiPhp, color: "#777BB4" },
+  mysql: { icon: SiMysql, color: "#4479A1" },
+  sql: { icon: GrOracle, color: "#F80000" },
+  codeberg: { icon: SiCodeberg, color: "#2185D0" },
+  location: { icon: TbMapPin, color: "var(--accent)" },
 };

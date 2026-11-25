@@ -1,19 +1,25 @@
-import { getIcon } from "../../Data/api";
+import type { CSSProperties } from "react";
+import { getIconEntry } from "../../Data/api";
 import styles from "../../Styles/Components/ui/SkillList.module.css";
 
 interface SkillListProps {
   items: string[];
 }
 
-// Stylized skill pills: brand icon + name, tinted with the section accent.
+// Stylized skill pills: brand-colored icon + name
 function SkillList({ items }: SkillListProps) {
   return (
-    <ul className={styles['skill-list']}>
+    <ul className={styles["skill-list"]}>
       {items.map((name) => {
-        const Icon = getIcon(name);
+        const { icon: Icon, color } = getIconEntry(name);
         return (
-          <li key={name} className={styles['skill-list__item']}>
-            <Icon className={styles['skill-list__icon']} aria-hidden focusable={false} />
+          <li key={name} className={styles["skill-list__item"]}>
+            <Icon
+              className={styles["skill-list__icon"]}
+              style={{ "--skill-color": color } as CSSProperties}
+              aria-hidden
+              focusable={false}
+            />
             {name}
           </li>
         );

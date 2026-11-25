@@ -1,6 +1,13 @@
 // Shared types for the portfolio data layer
 
+import type { IconType } from "react-icons";
+
 export type Theme = "light" | "dark";
+
+export interface MapIcon {
+  icon: IconType;
+  color: string;
+}
 
 export interface Profile {
   name: string;

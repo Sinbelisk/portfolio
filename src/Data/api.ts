@@ -12,6 +12,7 @@ import {
 } from "./records";
 import type {
   ExperienceItem,
+  MapIcon,
   NavLink,
   Profile,
   Project,
@@ -30,5 +31,9 @@ export const getSkills = (): SkillGroup[] => skillGroups;
 export const getProjects = (): Project[] => projects;
 export const getExperience = (): ExperienceItem[] => experience;
 export const getSocialLinks = (): SocialLink[] => socialLinks;
-export const getIcon = (name: string): IconType =>
-  iconMap[normalizeIconName(name)] ?? TbCode;
+
+const fallbackIcon: MapIcon = { icon: TbCode, color: "var(--accent)" };
+
+export const getIconEntry = (name: string): MapIcon =>
+  iconMap[normalizeIconName(name)] ?? fallbackIcon;
+export const getIcon = (name: string): IconType => getIconEntry(name).icon;

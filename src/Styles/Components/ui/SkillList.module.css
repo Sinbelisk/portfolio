@@ -37,6 +37,6 @@
   height: 1.65rem;
   padding: 0.1rem;
   font-size: 1.05rem;
-  color: var(--accent);
+  color: var(--skill-color, var(--accent));
   border-radius: calc(var(--radius-pill) - 2px);
 }

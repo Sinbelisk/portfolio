@@ -69,7 +69,11 @@ function App() {
         />
       </main>
 
-      <Footer name={profile.name} repoUrl={profile.repoUrl} />
+      <Footer
+        name={profile.name}
+        repoUrl={profile.repoUrl}
+        version={profile.version}
+      />
       <BackToTop />
     </div>
   );

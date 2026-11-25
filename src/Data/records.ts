@@ -19,6 +19,7 @@ export const profile: Profile = {
   email: "rafjimray21y@proton.me",
   location: "Córdoba, España",
   repoUrl: "https://codeberg.org/Sinbelisk/portfolio",
+  version: "V1.2",
 };
 
 export const brandName = "v1.1";

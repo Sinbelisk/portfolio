@@ -4,11 +4,12 @@ import styles from "../../Styles/Components/layout/Footer.module.css";
 interface FooterProps {
   name: string;
   repoUrl: string;
+  version: string;
 }
 
 const CodebergIcon = getIcon("codeberg");
 
-function Footer({ name, repoUrl }: FooterProps) {
+function Footer({ name, repoUrl, version }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -31,7 +32,8 @@ function Footer({ name, repoUrl }: FooterProps) {
             ↗
           </span>
         </a>
-        <p className={styles['footer__copy']}>
+        <strong>{version}</strong>
+        <p className={styles["footer__copy"]}>
           © {year} {name}
         </p>
       </div>

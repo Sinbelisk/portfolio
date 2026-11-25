@@ -12,6 +12,7 @@ export interface Profile {
   email: string;
   location: string;
   repoUrl: string;
+  version: string;
 }
 
 export interface NavLink {

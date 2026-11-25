@@ -49,7 +49,7 @@ export const iconMap: Record<string, MapIcon> = {
   git: { icon: SiGit, color: "#F05032" },
   github: { icon: SiGithub, color: "#181717" },
   docker: { icon: SiDocker, color: "#2496ED" },
-  linux: { icon: SiLinux, color: "#00000" },
+  linux: { icon: SiLinux, color: "#000000" },
   figma: { icon: SiFigma, color: "#F24E1E" },
   springboot: { icon: SiSpringboot, color: "#6DB33F" },
   laravel: { icon: SiLaravel, color: "#FF2D20" },

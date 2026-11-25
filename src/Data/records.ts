@@ -9,7 +9,7 @@ import type {
 
 export const profile: Profile = {
   name: "Rafael Francisco Jiménez Rayo",
-  role: "Desarrollador de software",
+  role: "Desarrollador",
   tagline:
     "Desarrollador de software con base en Java y Spring Boot. Quiero crecer en backend, aunque también me manejo en frontend con React y TypeScript/JavaScript u otras tecnologías.",
   about: `Soy Técnico Superior en Desarrollo de Aplicaciones Multiplataforma, entusiasta del software libre y del código abierto. Me interesan sobre todo el backend, la programación de bajo nivel y el funcionamiento interno de los sistemas informáticos: me gusta entender cómo funcionan las cosas por dentro. Actualmente curso el segundo año de Desarrollo de Aplicaciones Web.`,

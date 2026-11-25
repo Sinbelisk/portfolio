@@ -25,7 +25,7 @@
 
   /* 12px radius*/
   --radius: 0px;
-  --radius-pill: 8px;
+  --radius-pill: 4px;
   --content-width: 1120px;
   --header-height: 4rem;
   /* Mobile default: header wraps to two rows */

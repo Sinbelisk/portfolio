@@ -35,9 +35,8 @@
   flex-shrink: 0;
   width: 1.65rem;
   height: 1.65rem;
-  padding: 0.3rem;
+  padding: 0.1rem;
   font-size: 1.05rem;
   color: var(--accent);
   border-radius: calc(var(--radius-pill) - 2px);
-  background: color-mix(in oklab, var(--accent) 18%, transparent);
 }

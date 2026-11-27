@@ -17,14 +17,14 @@
   border-bottom: 2px solid var(--border);
 }
 
-.header__brand {
-  grid-area: brand;
-  justify-self: start;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
+/* .header__brand { */
+/*   grid-area: brand; */
+/*   justify-self: start; */
+/*   font-size: 1.1rem; */
+/*   font-weight: 700; */
+/*   letter-spacing: -0.02em; */
+/*   text-decoration: none; */
+/* } */
 
 .header__nav {
   grid-area: nav;

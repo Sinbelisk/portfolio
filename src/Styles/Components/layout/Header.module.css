@@ -44,12 +44,30 @@
   align-items: center;
   gap: 0.15rem;
   margin: 0;
-  padding: 0 0 0.25rem;
+  padding: 0 0 0.6rem;
   list-style: none;
   overflow-x: scroll;
   scrollbar-width: thin;
   overscroll-behavior-x: contain;
-  padding-bottom: 0.6rem;
+  /* Cover (local) hides the shadow when at the start / end. */
+  /* NOTE: this might be more efficient with javascript*/
+  background:
+    linear-gradient(to right, var(--page-bg) 40%, transparent) left center /
+      2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--page-bg) 40%, transparent) right center /
+      2.5rem 100% no-repeat local,
+    linear-gradient(
+        to right,
+        color-mix(in oklab, var(--text) 22%, transparent),
+        transparent
+      )
+      left center / 1rem 100% no-repeat scroll,
+    linear-gradient(
+        to left,
+        color-mix(in oklab, var(--text) 22%, transparent),
+        transparent
+      )
+      right center / 1rem 100% no-repeat scroll;
 }
 
 .header__link {
@@ -88,5 +106,6 @@
   .header__nav-list {
     overflow-x: visible;
     padding-bottom: 0;
+    background: none;
   }
 }

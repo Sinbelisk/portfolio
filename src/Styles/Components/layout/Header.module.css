@@ -4,9 +4,7 @@
   z-index: 50;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "brand toggle"
-    "nav nav";
+  grid-template-areas: "nav nav toggle";
   justify-items: center;
   gap: 1rem;
   min-height: var(--header-height);

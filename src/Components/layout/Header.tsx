@@ -41,11 +41,7 @@ function Header({
         </ul>
       </nav>
       <div className={styles["header__toggle"]}>
-        <ThemeToggle
-          theme={theme}
-          onToggle={onToggleTheme}
-          hidden={hideExtras}
-        />
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>
   );
